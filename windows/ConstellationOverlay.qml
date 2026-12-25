@@ -25,7 +25,7 @@ PanelWindow {
         right: true
     }
 
-    readonly property int particleCount: 40
+    readonly property int particleCount: 20
     readonly property real linkDistance: Shell.Theme.scaled(140)
     property var particles: []
     property real pulsePhase: 0
@@ -50,7 +50,7 @@ PanelWindow {
     onWidthChanged: if (particles.length === 0) initParticles()
 
     Timer {
-        interval: 33
+        interval: 80
         repeat: true
         running: constellationRoot.visible
         onTriggered: {
@@ -58,7 +58,7 @@ PanelWindow {
             const h = constellationRoot.height > 0 ? constellationRoot.height : 768;
             const cpuBoost = 1.0 + Math.min(2.2, (ResourceService.cpu || 0) / 45.0);
             const musicPlaying = MediaPlayerService.isActuallyPlaying;
-            const speedMult = cpuBoost * (musicPlaying ? 1.25 : 1.0);
+            const speedMult = cpuBoost * (musicPlaying ? 1.25 : 1.0) * 2.2;
 
             if (musicPlaying) {
                 constellationRoot.pulsePhase = (constellationRoot.pulsePhase + 0.14) % (Math.PI * 2);

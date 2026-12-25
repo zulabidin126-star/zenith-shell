@@ -325,7 +325,7 @@ Scope {
     // Defer GC to idle time instead of freezing the UI thread on dismissal
     Timer {
         id: idleGcTimer
-        interval: 15000
+        interval: 3000
         repeat: false
         onTriggered: gc()
     }

@@ -225,11 +225,11 @@ PanelWindow {
 
             Timer {
                 id: roamMoveTimer
-                interval: 33
+                interval: 50
                 repeat: true
                 running: roamingCat.visible && !roamCatMouse.containsMouse && !roamingCat.resting
                 onTriggered: {
-                    let baseSpeed = Math.max(0.8, Theme.scale * BarSettings.roamingCatSpeed);
+                    let baseSpeed = Math.max(0.8, Theme.scale * BarSettings.roamingCatSpeed * 1.5);
                     let speed = roamingCat.isRocketLeap ? (baseSpeed * 2.8) : baseSpeed;
                     let nx = roamingCat.x + speed;
 
